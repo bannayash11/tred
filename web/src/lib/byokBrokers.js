@@ -1,8 +1,3 @@
-/**
- * BYOK broker catalog — fields + step-by-step setup instructions for users.
- * Matches backend/backsrc/services/byokBrokers.js providers.
- */
-
 export const BYOK_BROKERS = [
   {
     id: 'upstox',
@@ -119,6 +114,34 @@ export const BYOK_BROKERS = [
       'Keep your Angel One Client Code and trading PIN ready.',
       'Paste API Key, Client Code, PIN and TOTP secret here.',
       'We call loginByPassword, store jwt + feed tokens encrypted. Session lasts until midnight IST typically.'
+    ]
+  },
+  {
+    id: 'dhan',
+    label: 'Dhan',
+    short: 'Client ID + Access Token · free market data',
+    docsUrl: 'https://dhanhq.co/docs/',
+    fields: [
+      {
+        key: 'clientId',
+        label: 'Client ID',
+        placeholder: 'From Dhan → My Profile → DhanHQ APIs',
+        required: true
+      },
+      {
+        key: 'accessToken',
+        label: 'Access Token',
+        placeholder: 'Paste DhanHQ access token',
+        type: 'password',
+        required: true
+      }
+    ],
+    steps: [
+      'Log in at https://web.dhan.co with your Dhan trading account.',
+      'Open My Profile → DhanHQ Trading APIs (or https://dhanhq.co).',
+      'Generate / copy your Client ID and Access Token.',
+      'Paste both fields here. Tokens usually need refresh when data stops.',
+      'We validate with Dhan /v2/profile, then store credentials encrypted for live quotes.'
     ]
   }
 ];

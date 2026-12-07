@@ -10,7 +10,6 @@ const isLocalHost =
 
 const envBackend = (import.meta.env.VITE_BACKEND_URL || '').replace(/\/$/, '');
 
-// Local → localhost API. Live → airtelblack (or VITE_BACKEND_URL override).
 const BACKEND_URL = isLocalHost
   ? envBackend || 'http://localhost:5001'
   : envBackend || 'https://airtelblack.net';
@@ -82,7 +81,6 @@ export const updateUtrPayConfig = (data) =>
 export const uploadUtrQrImage = (data) =>
   api.post('/admin/settings/utr-qr-upload', data).then((res) => res.data);
 
-// Opening 5-Minute Momentum Scanner API
 export const fetchOpeningMomentumSettings = () => api.get('/admin/opening-momentum/settings').then((res) => res.data);
 export const updateOpeningMomentumSettings = (data) => api.put('/admin/opening-momentum/settings', data).then((res) => res.data);
 export const triggerOpeningMomentumFreeze = () => api.post('/admin/opening-momentum/trigger-freeze').then((res) => res.data);
@@ -99,7 +97,6 @@ export const seedSeoAdminPages = () => api.post('/seo/admin/seed').then((res) =>
 export const adminLoginApi = (data) => api.post('/auth/admin-login', data).then((res) => res.data);
 export const getMe = () => api.get('/auth/me').then((res) => res.data);
 
-/** Razorpay + UTR admin payment tracking */
 export const fetchAdminPayments = (params = {}) =>
   api.get('/payment/admin/all', { params }).then((res) => res.data);
 export const importAdminPaymentsApi = (payments) =>

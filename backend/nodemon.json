@@ -1,8 +1,18 @@
 {
-  "watch": ["backsrc"],
+  "watch": [
+    "server.js",
+    "routes",
+    "controllers",
+    "services",
+    "models",
+    "middleware",
+    "utils",
+    "algorithms"
+  ],
   "ext": "js,mjs,cjs,json",
   "ignore": [
     "data/**",
+    "uploads/**",
     "**/node_modules/**",
     "**/.git/**"
   ],

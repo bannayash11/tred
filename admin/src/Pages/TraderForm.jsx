@@ -15,7 +15,7 @@ import {
 const emptyForm = () => ({
   name: '',
   email: '',
-  password: 'password123',
+  password: '',
   role: 'user',
   plan: '12 Months Pro Bundle',
   status: 'active',

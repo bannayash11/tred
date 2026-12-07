@@ -37,9 +37,6 @@ export function AdminProvider({ children }) {
   const [cmsPages, setCmsPages] = useState([]);
   const [screenerData, setScreenerData] = useState(null);
   const [systemSettings, setSystemSettings] = useState({
-    brokerProvider: 'DHAN',
-    dhanClientId: '1100293847',
-    dhanToken: '••••••••••••••••••••••••••••••••',
     announcement: '🔴 Live Market Updates Active: High institutional volume detected in Nifty Banking & Auto sectors.',
     announcementEnabled: true,
     byokSalesEnabled: true,
@@ -82,7 +79,6 @@ export function AdminProvider({ children }) {
         if (res.settings) {
           setSystemSettings((prev) => ({
             ...prev,
-            brokerProvider: res.settings.brokerProvider || prev.brokerProvider,
             announcement: res.settings.announcement || prev.announcement,
             announcementEnabled:
               res.settings.announcementEnabled !== undefined
@@ -127,12 +123,11 @@ export function AdminProvider({ children }) {
       const scRes = await fetchScreener();
       if (scRes.success) setScreenerData(scRes.data);
     } catch {
-      // public content may still load
+      /* ignore */
     }
     setLoading(false);
   };
 
-  // Validate stored admin session against backend
   useEffect(() => {
     const token = localStorage.getItem('tred_admin_token');
     if (!token) {
@@ -177,7 +172,6 @@ export function AdminProvider({ children }) {
     showToast(`Welcome ${user.name}! Authenticated as ${user.role.toUpperCase()}`);
   };
 
-  // User CRUD
   const createUser = async (formData) => {
     try {
       const res = await api.post('/admin/users', formData);
@@ -235,7 +229,6 @@ export function AdminProvider({ children }) {
     }
   };
 
-  // Plans CRUD
   const createPlan = async (planData) => {
     try {
       const res = await api.post('/admin/plans', planData);
@@ -268,7 +261,6 @@ export function AdminProvider({ children }) {
     showToast('Plan deleted successfully');
   };
 
-  // SEO CRUD
   const loadSeoPages = async () => {
     try {
       const res = await api.get('/seo/admin/pages');
@@ -314,7 +306,6 @@ export function AdminProvider({ children }) {
     return { success: false };
   };
 
-  // CMS pages
   const loadCmsPages = async () => {
     try {
       const res = await api.get('/cms/admin/pages');
@@ -362,7 +353,6 @@ export function AdminProvider({ children }) {
     return { success: false };
   };
 
-  // Settings
   const saveBroker = async (data) => {
     try {
       const res = await updateBrokerConfig(data);

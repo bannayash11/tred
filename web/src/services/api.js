@@ -10,7 +10,6 @@ const isLocalHost =
 
 const envBackend = (import.meta.env.VITE_BACKEND_URL || '').replace(/\/$/, '');
 
-// Localhost always uses local API (avoids Hostinger CORS). Production uses env or Hostinger.
 const BACKEND_URL = isLocalHost
   ? envBackend && !envBackend.includes('hostingersite.com')
     ? envBackend
@@ -41,7 +40,6 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       const url = error.config?.url || '';
-      // Clear stale session on protected auth failures (not on public login attempts)
       if (
         !url.includes('/auth/login') &&
         !url.includes('/auth/register') &&
@@ -64,7 +62,6 @@ api.interceptors.response.use(
 let socket = null;
 export const getSocket = () => {
   const token = localStorage.getItem(TOKEN_KEY);
-  // Never open a market socket without a real JWT (avoids guest use of server keys)
   if (!token || token === 'null' || token === 'undefined') {
     if (socket) {
       socket.disconnect();
@@ -78,7 +75,6 @@ export const getSocket = () => {
       connected: false
     };
   }
-  // Recreate when auth token changes so Socket.io handshake carries JWT
   if (socket && socket.__authToken !== token) {
     socket.disconnect();
     socket = null;
@@ -115,20 +111,13 @@ export const fetchStock = (symbol, { timeframe = '5m', rangeDays = 30 } = {}) =>
 export const fetchPublicAnnouncement = () => api.get('/admin/public-announcement').then((res) => res.data);
 export const fetchPublicSocial = () => api.get('/admin/public-social').then((res) => res.data);
 
-export const fetchTierRules = () => api.get('/content/tier-rules').then((res) => res.data);
-
-export const fetchSeoPages = () => api.get('/seo/pages').then((res) => res.data);
 export const fetchSeoByPath = (path) =>
   api.get('/seo/resolve', { params: { path } }).then((res) => res.data);
 
-export const fetchCmsPages = () => api.get('/cms/pages').then((res) => res.data);
 export const fetchCmsPage = (slug) => api.get(`/cms/pages/${slug}`).then((res) => res.data);
 
 export const fetchPublicPlans = () => api.get('/admin/public-plans').then((res) => res.data);
-export const activateMembershipApi = (data) =>
-  api.post('/auth/activate-membership', data).then((res) => res.data);
 
-/** Razorpay + UTR checkout */
 export const createPaymentOrder = (data) =>
   api.post('/payment/create-order', data).then((res) => res.data);
 export const verifyPaymentApi = (data) =>
@@ -145,12 +134,10 @@ export const cancelMembershipApi = (data = {}) =>
 export const fetchByokStatusApi = () => api.get('/auth/byok').then((res) => res.data);
 export const updateByokCredentialsApi = (byokCredentials) =>
   api.put('/auth/byok', { byokCredentials }).then((res) => res.data);
-/** BYOK client chart: credentials for browser → broker (not platform Kotak) */
 export const fetchByokMarketClientApi = () =>
   api.get('/auth/byok/market-client').then((res) => res.data);
 export const fetchByokSymbolMapApi = () =>
   api.get('/auth/byok/symbol-map').then((res) => res.data);
-/** Thin CORS forward for BYOK chart GETs only */
 export const byokBrokerProxyApi = (body) =>
   api.post('/auth/byok/broker-proxy', body).then((res) => res.data);
 

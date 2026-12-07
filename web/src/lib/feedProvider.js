@@ -1,11 +1,10 @@
-/** Normalize platform / BYOK feed metadata from API or socket. */
-
 const LABELS = {
   kotak: 'Kotak',
   fyers: 'Fyers',
   upstox: 'Upstox',
   groww: 'Groww',
-  angelone: 'Angel One'
+  angelone: 'Angel One',
+  dhan: 'Dhan'
 };
 
 export function normalizeFeedMeta(feed, fallback = null) {
@@ -33,7 +32,6 @@ export function providerShortName(provider) {
   return LABELS[p] || (p ? p : 'Broker');
 }
 
-/** Prefer stock response feed, then layout socket feed. */
 export function pickChartFeed({ stockFeed, responseFeed, layoutFeed, chartProvider } = {}) {
   const merged = normalizeFeedMeta(responseFeed) ||
     normalizeFeedMeta(stockFeed) ||
